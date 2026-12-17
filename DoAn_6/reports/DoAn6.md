@@ -40,7 +40,7 @@ python src\test_suite.py
   * Đỉnh rủi ro: **`02:00 – HIGH`** (`2.7778%`) & **`04:00 – MICRO`** (`2.74%`).
 * **Evidence:** Log: `DoAn_6/logs/e2e_run_*.log` | Metrics: `DoAn_6/output/monitoring_metrics.json` | Output: `DoAn_5/output/gold/` & `serving_top_risk_hours.csv`.
 
-![Hình 1 — Spark UI Tab Jobs của DoAn5_Medallion_Storage_Pipeline](./image/Park_UI.png)
+![Hình 1 — Spark UI Tab Jobs của DoAn5_Medallion_Storage_Pipeline](../image/Park_UI.png)
 *Hình 1 — Spark UI (`Jobs` & `Event Timeline`) của `DoAn5_Medallion_Storage_Pipeline`: 39 Completed Jobs và 1 Active Job đang thực thi bình thường, các stage không cần thiết được tối ưu `skipped`.*
 
 ---
@@ -70,7 +70,7 @@ python src\test_suite.py
   * **E2E Runtime:** `46.21s` | **Storage Pipeline:** `44.73s` | **Error:** `0` | **Status:** `SUCCESS`.
 * **Evidence:** `DoAn_4/reports/DoAn_4.md`, `DoAn_4/output/physical_plan.txt` (`InMemoryTableScan 127.7 MiB`), `DoAn_5/output/benchmark_storage.csv`, Commit `799cc00`.
 
-![Hình 2 — Spark UI SQL/DataFrame của DoAn5_Serving_SQL](./image/DataFram.png)
+![Hình 2 — Spark UI SQL/DataFrame của DoAn5_Serving_SQL](../image/DataFram.png)
   *Hình 2 — Spark UI (`SQL / DataFrame`) của `DoAn5_Serving_SQL`: 5/5 truy vấn hoàn tất (`COMPLETED`), từ tạo view tạm (`44 ms`) đến xuất kết quả `toPandas` (`0.2s–0.4s`).*
 
 > **[DÁN ẢNH 3 TẠI ĐÂY — Spark UI: Tab `Jobs` kèm biểu đồ `Event Timeline`]**  
