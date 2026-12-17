@@ -1,0 +1,4 @@
+experiment,run,partitions,read_sec,clean_sec,join_sec,agg_sec,total_sec
+baseline_no_cache,1,20 scan / 16 shuffle,4.36,2.88,101.66,68.28,181.71
+baseline_no_cache,2,20 scan / 16 shuffle,5.26,3.17,97.21,74.08,184.73
+baseline_no_cache,3,20 scan / 16 shuffle,5.58,2.99,100.3,70.15,185.0

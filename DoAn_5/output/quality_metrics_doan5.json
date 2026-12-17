@@ -59,7 +59,7 @@
     "file_count": 64,
     "total_bytes": 66358919,
     "total_mb": 63.28,
-    "path": "D:\\BigData_Nhom9\\DoAn_5\\output/silver/transactions_parquet/",
+    "path": "d:\\BigData_Nhom9\\DoAn_5\\output/silver/transactions_parquet/",
     "partition_col": "risk_tier",
     "codec": "snappy"
   },
@@ -71,7 +71,7 @@
     "sum_txns": 283728,
     "sum_fraud": 474,
     "sum_amount_usd": 25102025.36,
-    "path": "D:\\BigData_Nhom9\\DoAn_5\\output/gold/fraud_summary_parquet/"
+    "path": "d:\\BigData_Nhom9\\DoAn_5\\output/gold/fraud_summary_parquet/"
   },
   "rerun_check": {
     "run1_rows": 96,
@@ -80,5 +80,5 @@
     "diff_run2_minus_run1": 0,
     "idempotent_pass": true
   },
-  "total_elapsed_sec": 36.04
+  "total_elapsed_sec": 79.53
 }

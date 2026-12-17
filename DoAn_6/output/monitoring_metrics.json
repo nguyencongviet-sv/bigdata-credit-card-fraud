@@ -1,9 +1,9 @@
 {
-  "run_id": "run_20261217_143422",
-  "timestamp_utc": "2026-12-17T14:38:17.553471+00:00",
+  "run_id": "run_20261217_144922",
+  "timestamp_utc": "2026-12-17T14:56:47.964586+00:00",
   "status": "SUCCESS",
-  "runtime_sec": 234.73,
+  "runtime_sec": 445.9,
   "error_count": 0,
   "error_message": null,
-  "log_path": "d:\\BigData_Nhom9\\DoAn_6\\logs\\e2e_run_20261217_143422.log"
+  "log_path": "d:\\BigData_Nhom9\\DoAn_6\\logs\\e2e_run_20261217_144922.log"
 }

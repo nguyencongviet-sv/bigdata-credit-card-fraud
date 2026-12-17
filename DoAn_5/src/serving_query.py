@@ -64,6 +64,7 @@ def run_serving_queries(config_path: str = "config/config.json"):
         df_tier.show(truncate=False)
         df_tier.toPandas().to_csv(os.path.join(PROJECT_ROOT, cfg["serving_tier_csv"]), index=False)
     finally:
+        input("Đang dừng để chụp ảnh. Nhấn Enter để kết thúc...")  # <-- Thêm dòng này
         spark.stop()
 
 

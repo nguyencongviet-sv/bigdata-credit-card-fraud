@@ -20,7 +20,7 @@ AdaptiveSparkPlan (16)
 (1) Scan csv 
 Output [5]: [Time#0, V1#1, V2#2, Amount#29, Class#30]
 Batched: false
-Location: InMemoryFileIndex [file:/D:/BigData_Nhom9/DoAn_2/data/raw/credit_card_transactions/ingest_date=2026-11-12/run_20261112_122401/raw_transactions.csv, ... 2 entries]
+Location: InMemoryFileIndex [file:/d:/BigData_Nhom9/DoAn_2/data/raw/credit_card_transactions/ingest_date=2026-11-12/run_20261112_122401/raw_transactions.csv, ... 2 entries]
 PushedFilters: [IsNotNull(Time), IsNotNull(Amount), IsNotNull(Class), GreaterThanOrEqual(Time,0.0), GreaterThanOrEqual(Amount,0.0), In(Class, [0,1])]
 ReadSchema: struct<Time:double,V1:double,V2:double,Amount:double,Class:int>
 
@@ -37,7 +37,7 @@ Results [6]: [Time#0, V1#1, V2#2, Amount#29, first#1991, valueSet#1992]
 
 (4) Exchange
 Input [6]: [Time#0, V1#1, V2#2, Amount#29, first#1991, valueSet#1992]
-Arguments: hashpartitioning(Time#0, V1#1, V2#2, Amount#29, 16), ENSURE_REQUIREMENTS, [plan_id=2916]
+Arguments: hashpartitioning(Time#0, V1#1, V2#2, Amount#29, 16), ENSURE_REQUIREMENTS, [plan_id=2888]
 
 (5) HashAggregate
 Input [6]: [Time#0, V1#1, V2#2, Amount#29, first#1991, valueSet#1992]
@@ -56,7 +56,7 @@ Arguments: [risk_tier#753, tier_description#754, alert_priority#755], MapPartiti
 
 (8) BroadcastExchange
 Input [3]: [risk_tier#753, tier_description#754, alert_priority#755]
-Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2920]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2892]
 
 (9) BroadcastHashJoin
 Left keys [1]: [risk_tier#557]
@@ -77,7 +77,7 @@ Results [10]: [hour_of_day#555, risk_tier#557, tier_description#754, alert_prior
 
 (12) Exchange
 Input [10]: [hour_of_day#555, risk_tier#557, tier_description#754, alert_priority#755, count#1678L, sum#1679L, sum#1680, sum#1774, count#1775L, max#1776]
-Arguments: hashpartitioning(hour_of_day#555, risk_tier#557, tier_description#754, alert_priority#755, 16), ENSURE_REQUIREMENTS, [plan_id=2925]
+Arguments: hashpartitioning(hour_of_day#555, risk_tier#557, tier_description#754, alert_priority#755, 16), ENSURE_REQUIREMENTS, [plan_id=2897]
 
 (13) HashAggregate
 Input [10]: [hour_of_day#555, risk_tier#557, tier_description#754, alert_priority#755, count#1678L, sum#1679L, sum#1680, sum#1774, count#1775L, max#1776]
@@ -88,7 +88,7 @@ Results [10]: [hour_of_day#555, risk_tier#557, tier_description#754, alert_prior
 
 (14) Exchange
 Input [10]: [hour_of_day#555, risk_tier#557, tier_description#754, alert_priority#755, total_txns#1343L, fraud_txns#1344L, fraud_rate_pct#1345, total_amount_usd#1346, avg_amount_usd#1347, max_amount_usd#1348]
-Arguments: rangepartitioning(hour_of_day#555 ASC NULLS FIRST, alert_priority#755 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=2928]
+Arguments: rangepartitioning(hour_of_day#555 ASC NULLS FIRST, alert_priority#755 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=2900]
 
 (15) Sort
 Input [10]: [hour_of_day#555, risk_tier#557, tier_description#754, alert_priority#755, total_txns#1343L, fraud_txns#1344L, fraud_rate_pct#1345, total_amount_usd#1346, avg_amount_usd#1347, max_amount_usd#1348]
