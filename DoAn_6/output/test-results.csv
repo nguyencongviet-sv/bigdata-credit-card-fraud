@@ -1,0 +1,7 @@
+test_id,category,description,expected,actual,status,evidence_path
+T01,Happy Path,End-to-end Bronze->Silver->Gold,"283,728 clean rows; 96 gold groups",283728 clean; 96 gold,PASS,DoAn_6/logs/
+T02,Quality Gate,"Reject negative Amount, invalid Class, duplicates","2 invalid, 1 dup removed; 1 clean","2 invalid, 1 dup; 1 clean",PASS,DoAn_6/src/test_suite.py
+T03,Reconciliation,KPI total_txns & fraud_txns Silver == Gold,"txns=283728, fraud=474","txns=283728, fraud=474",PASS,DoAn_5/output/quality_metrics_doan5.json
+T04,Rerun Idempotency,"Run Gold twice and diff by (hour_of_day, risk_tier)",0 diff rows,diff=0,PASS,DoAn_5/output/rerun_comparison.json
+T05,Fault Injection,Missing/corrupt source path,Exception raised & old Gold intact (96 rows),"caught=True, gold_rows=96",PASS,DoAn_6/logs/
+T06,Recovery,Restore valid input and re-run pipeline,96 gold groups; 474 fraud,96 gold; 474 fraud,PASS,DoAn_6/output/monitoring_metrics.json

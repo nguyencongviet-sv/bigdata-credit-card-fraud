@@ -1,0 +1,10 @@
+{
+  "bronze_raw_path": "../DoAn_2/data/raw/credit_card_transactions/*/*/*.csv",
+  "dim_input_path": "../DoAn_2/data/dim/risk_tier_dim/",
+  "silver_parquet_path": "../DoAn_5/output/silver/transactions_parquet/",
+  "gold_parquet_path": "../DoAn_5/output/gold/fraud_summary_parquet/",
+  "gold_csv_path": "../DoAn_5/output/gold/fraud_summary_csv/",
+  "monitoring_json_path": "output/monitoring_metrics.json",
+  "test_results_csv": "output/test-results.csv",
+  "logs_dir": "logs/"
+}
