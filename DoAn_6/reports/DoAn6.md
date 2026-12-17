@@ -40,7 +40,7 @@ python src\test_suite.py
   * Đỉnh rủi ro: **`02:00 – HIGH`** (`2.7778%`) & **`04:00 – MICRO`** (`2.74%`).
 * **Evidence:** Log: `DoAn_6/logs/e2e_run_*.log` | Metrics: `DoAn_6/output/monitoring_metrics.json` | Output: `DoAn_5/output/gold/` & `serving_top_risk_hours.csv`.
 
-![Hình 1 — Spark UI Tab Jobs của DoAn5_Medallion_Storage_Pipeline](./image/Park_UI.jpg)
+![Hình 1 — Spark UI Tab Jobs của DoAn5_Medallion_Storage_Pipeline](./image/Park_UI.png)
 *Hình 1 — Spark UI (`Jobs` & `Event Timeline`) của `DoAn5_Medallion_Storage_Pipeline`: 39 Completed Jobs và 1 Active Job đang thực thi bình thường, các stage không cần thiết được tối ưu `skipped`.*
 
 ---
