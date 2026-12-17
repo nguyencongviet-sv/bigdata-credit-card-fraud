@@ -1,0 +1,5 @@
+alert_priority,risk_tier,tier_description,total_txns,fraud_txns,fraud_rate_pct,total_amount_usd,fraud_loss_usd
+1,MICRO,Giao dịch siêu nhỏ (< $10),96874,238,0.2457,358668.26,449.31
+2,LOW,Giao dịch thông thường ($10 - $100),129578,111,0.0857,5013026.75,6428.15
+3,MEDIUM,Giao dịch trung bình ($100 - $500),47817,91,0.1903,9966603.15,21052.28
+4,HIGH,Giao dịch giá trị cao (>= $500),9459,34,0.3594,9763727.2,30682.65

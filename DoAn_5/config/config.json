@@ -1,0 +1,13 @@
+{
+  "bronze_raw_path": "../DoAn_2/data/raw/credit_card_transactions/*/*/*.csv",
+  "dim_input_path": "../DoAn_2/data/dim/risk_tier_dim/",
+  "silver_parquet_path": "output/silver/transactions_parquet/",
+  "gold_parquet_path": "output/gold/fraud_summary_parquet/",
+  "gold_csv_path": "output/gold/fraud_summary_csv/",
+  "serving_top_risk_csv": "output/serving_top_risk_hours.csv",
+  "serving_tier_csv": "output/serving_tier_overview.csv",
+  "benchmark_csv_path": "output/benchmark_storage.csv",
+  "parquet_plan_path": "output/parquet_physical_plan.txt",
+  "quality_metrics_path": "output/quality_metrics_doan5.json",
+  "rerun_report_path": "output/rerun_comparison.json"
+}

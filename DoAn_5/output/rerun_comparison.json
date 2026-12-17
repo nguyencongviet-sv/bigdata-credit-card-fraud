@@ -1,0 +1,7 @@
+{
+  "run1_rows": 96,
+  "run2_rows": 96,
+  "diff_run1_minus_run2": 0,
+  "diff_run2_minus_run1": 0,
+  "idempotent_pass": true
+}

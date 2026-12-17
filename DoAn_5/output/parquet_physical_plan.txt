@@ -1,0 +1,53 @@
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- Sort (7)
+   +- Exchange (6)
+      +- HashAggregate (5)
+         +- Exchange (4)
+            +- HashAggregate (3)
+               +- Project (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [4]: [Amount#65, Class#66, hour_of_day#67, risk_tier#71]
+Batched: true
+Location: InMemoryFileIndex [file:/D:/BigData_Nhom9/DoAn_5/output/silver/transactions_parquet]
+PartitionFilters: [isnotnull(risk_tier#71), (risk_tier#71 = HIGH)]
+ReadSchema: struct<Amount:double,Class:int,hour_of_day:int>
+
+(2) Project
+Output [3]: [Amount#65, Class#66, hour_of_day#67]
+Input [4]: [Amount#65, Class#66, hour_of_day#67, risk_tier#71]
+
+(3) HashAggregate
+Input [3]: [Amount#65, Class#66, hour_of_day#67]
+Keys [1]: [hour_of_day#67]
+Functions [3]: [partial_count(1), partial_sum(CASE WHEN (Class#66 = 1) THEN 1 ELSE 0 END), partial_sum(Amount#65)]
+Aggregate Attributes [3]: [count#115L, sum#116L, sum#117]
+Results [4]: [hour_of_day#67, count#118L, sum#119L, sum#120]
+
+(4) Exchange
+Input [4]: [hour_of_day#67, count#118L, sum#119L, sum#120]
+Arguments: hashpartitioning(hour_of_day#67, 16), ENSURE_REQUIREMENTS, [plan_id=17]
+
+(5) HashAggregate
+Input [4]: [hour_of_day#67, count#118L, sum#119L, sum#120]
+Keys [1]: [hour_of_day#67]
+Functions [3]: [count(1), sum(CASE WHEN (Class#66 = 1) THEN 1 ELSE 0 END), sum(Amount#65)]
+Aggregate Attributes [3]: [count(1)#112L, sum(CASE WHEN (Class#66 = 1) THEN 1 ELSE 0 END)#113L, sum(Amount#65)#114]
+Results [4]: [hour_of_day#67, count(1)#112L AS total_txns#73L, sum(CASE WHEN (Class#66 = 1) THEN 1 ELSE 0 END)#113L AS fraud_txns#74L, round(sum(Amount#65)#114, 2) AS total_amount_usd#75]
+
+(6) Exchange
+Input [4]: [hour_of_day#67, total_txns#73L, fraud_txns#74L, total_amount_usd#75]
+Arguments: rangepartitioning(hour_of_day#67 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=20]
+
+(7) Sort
+Input [4]: [hour_of_day#67, total_txns#73L, fraud_txns#74L, total_amount_usd#75]
+Arguments: [hour_of_day#67 ASC NULLS FIRST], true, 0
+
+(8) AdaptiveSparkPlan
+Output [4]: [hour_of_day#67, total_txns#73L, fraud_txns#74L, total_amount_usd#75]
+Arguments: isFinalPlan=false
+
+

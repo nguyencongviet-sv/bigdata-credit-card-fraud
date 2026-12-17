@@ -2,11 +2,20 @@
 .venv/
 venv/
 __pycache__/
-cd ..
-# Dữ liệu lớn và kết quả xuất ra (Nên bỏ qua nếu file > 50MB)
+*.pyc
+
+# Dữ liệu lớn và kết quả xuất ra (> 50MB)
 DoAn_2/data/
 DoAn_2/logs/
 DoAn_3/output/summary_parquet/
 DoAn_3/output/summary_csv/
-*.csv
-*.parquet
+DoAn_5/output/silver/
+DoAn_5/output/silver_csv/
+
+# Bỏ qua toàn bộ file rác của Spark/Hadoop ở MỌI thư mục đồ án
+**/_SUCCESS
+**/.*.crc
+**/*.crc
+
+# Bỏ qua toàn bộ file Parquet ở MỌI thư mục output (giữ lại CSV/JSON/TXT nhỏ làm bằng chứng)
+**/output/**/*.parquet

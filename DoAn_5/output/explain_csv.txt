@@ -1,0 +1,58 @@
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [4]: [Amount#150, Class#151, hour_of_day#152, risk_tier#156]
+Batched: false
+Location: InMemoryFileIndex [file:/D:/BigData_Nhom9/DoAn_5/output/silver_csv]
+PushedFilters: [IsNotNull(risk_tier), EqualTo(risk_tier,HIGH)]
+ReadSchema: struct<Amount:double,Class:int,hour_of_day:int,risk_tier:string>
+
+(2) Filter
+Input [4]: [Amount#150, Class#151, hour_of_day#152, risk_tier#156]
+Condition : (isnotnull(risk_tier#156) AND (risk_tier#156 = HIGH))
+
+(3) Project
+Output [3]: [Amount#150, Class#151, hour_of_day#152]
+Input [4]: [Amount#150, Class#151, hour_of_day#152, risk_tier#156]
+
+(4) HashAggregate
+Input [3]: [Amount#150, Class#151, hour_of_day#152]
+Keys [1]: [hour_of_day#152]
+Functions [3]: [partial_count(1), partial_sum(CASE WHEN (Class#151 = 1) THEN 1 ELSE 0 END), partial_sum(Amount#150)]
+Aggregate Attributes [3]: [count#200L, sum#201L, sum#202]
+Results [4]: [hour_of_day#152, count#203L, sum#204L, sum#205]
+
+(5) Exchange
+Input [4]: [hour_of_day#152, count#203L, sum#204L, sum#205]
+Arguments: hashpartitioning(hour_of_day#152, 16), ENSURE_REQUIREMENTS, [plan_id=41]
+
+(6) HashAggregate
+Input [4]: [hour_of_day#152, count#203L, sum#204L, sum#205]
+Keys [1]: [hour_of_day#152]
+Functions [3]: [count(1), sum(CASE WHEN (Class#151 = 1) THEN 1 ELSE 0 END), sum(Amount#150)]
+Aggregate Attributes [3]: [count(1)#197L, sum(CASE WHEN (Class#151 = 1) THEN 1 ELSE 0 END)#198L, sum(Amount#150)#199]
+Results [4]: [hour_of_day#152, count(1)#197L AS total_txns#158L, sum(CASE WHEN (Class#151 = 1) THEN 1 ELSE 0 END)#198L AS fraud_txns#159L, round(sum(Amount#150)#199, 2) AS total_amount_usd#160]
+
+(7) Exchange
+Input [4]: [hour_of_day#152, total_txns#158L, fraud_txns#159L, total_amount_usd#160]
+Arguments: rangepartitioning(hour_of_day#152 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=44]
+
+(8) Sort
+Input [4]: [hour_of_day#152, total_txns#158L, fraud_txns#159L, total_amount_usd#160]
+Arguments: [hour_of_day#152 ASC NULLS FIRST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [4]: [hour_of_day#152, total_txns#158L, fraud_txns#159L, total_amount_usd#160]
+Arguments: isFinalPlan=false
+
+
