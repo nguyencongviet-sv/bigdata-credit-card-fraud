@@ -6,20 +6,23 @@
 ---
 ## 00 Hướng dẫn thực thi
 
-Đảm bảo đứng đúng thư mục chứa mã nguồn dự án (`DoAn_5`) trước khi thao tác:
+Đảm bảo đứng đúng thư mục chứa mã nguồn dự án (`DoAn_6`) trước khi thao tác:
 
 ```powershell
-# 1. Di chuyển vào thư mục DoAn_5 (nếu đang ở thư mục gốc D:\BigData_Nhom9 thì dùng: cd DoAn_5)
+# 1. Di chuyển vào thư mục DoAn_6 (nếu đang ở thư mục gốc D:\BigData_Nhom9 thì dùng: cd DoAn_6)
 cd ..\DoAn_6
 
 # 2. Kích hoạt môi trường ảo dùng chung của DoAn_2
 ..\DoAn_2\.venv\Scripts\Activate.ps1
 
-# 3. Chạy toàn bộ 3 bước của Đồ án 5 (Pipeline -> Benchmark -> Serving)
+# 3. Chạy E2E pipeline và bộ kiểm thử tự động T01–T06
 python src\run_e2e.py
 python src\test_suite.py
 ```
----
+Trong lúc pipeline đang chạy, mở trình duyệt truy cập http://localhost:4040 (tab Jobs, SQL / DataFrame).
+
+Nếu script có tạm dừng giữ Spark UI (input(...)), xem xong bạn quay lại Terminal và nhấn Enter để đóng Spark session và kết thúc chương trình.
+
 ## 01: Kiến trúc triển khai thực tế (`01 / ARCHITECTURE`)
 * **Nguồn → Ingest:** Nguồn Kaggle Credit Card Fraud (ULB), snapshot `2026-11-12` (3 file CSV, `284,809` dòng, `~143.8 MB`). Ingest qua `DoAn_2/src/ingest_credit_card.py` tạo phân vùng `ingest_date` + `run_id` & SHA-256 manifest.
 * **Process → Storage:** Spark `4.2.0` (PySpark) modular pipeline: Profile (`quality_hduc`) → Clean/Dedup + `.cache()` (`transform_thuan`) → Broadcast Left Join `risk_tier_dim` (`join_quality_tloc`) → Silver Parquet (Snappy, `partitionBy risk_tier`) → Gold Parquet/CSV (`96` nhóm).
